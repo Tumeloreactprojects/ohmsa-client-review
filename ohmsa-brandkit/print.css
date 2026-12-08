@@ -1,0 +1,197 @@
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 16mm;
+}
+
+@media print {
+  html, body {
+    background: #fff;
+    color: #101010;
+    font-size: 11pt;
+    line-height: 1.42;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .masthead, .rail, .skip, .print-trigger, .download-button,
+  .asset-link, .cover .text-link, .guide-footer a,
+  [role="status"], [data-copy] > span {
+    display: none !important;
+  }
+
+  .guide {
+    display: block !important;
+  }
+
+  .guide-main {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cover, .chapter, .guide-footer {
+    width: auto;
+    max-width: none;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .cover {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 6mm;
+    padding: 7mm 0 10mm !important;
+    break-inside: avoid;
+  }
+
+  .cover-art {
+    align-self: center;
+    min-height: 0 !important;
+    max-width: 68mm;
+  }
+
+  .cover-note {
+    margin-top: 1mm !important;
+    padding: 2mm 0 !important;
+  }
+
+  .cover h1 {
+    font-size: 40pt !important;
+    line-height: .99 !important;
+  }
+
+  .chapter {
+    padding: 7mm 0 !important;
+  }
+
+  .chapter-heading {
+    gap: 4mm;
+    margin-bottom: 5mm !important;
+    break-inside: avoid;
+    break-after: avoid-page;
+  }
+
+  .chapter h2 {
+    font-size: 24pt !important;
+    line-height: 1.05 !important;
+  }
+
+  .chapter h3 {
+    font-size: 13pt;
+    line-height: 1.2;
+  }
+
+  :is(h1, h2, h3, h4) {
+    break-after: avoid-page;
+  }
+
+  :is(p, li, figcaption) {
+    orphans: 3;
+    widows: 3;
+  }
+
+  :is(figure, .logo-grid > *, .rule-grid > *, .palette > *,
+      .type-scale > *, .application-grid > *, .asset-list > *,
+      .type-specimen, .banner-figure, .usage-box, .voice) {
+    break-inside: avoid;
+  }
+
+  .logo-grid, .rule-grid, .palette, .photo-grid, .application-grid {
+    gap: 3mm !important;
+  }
+
+  .logo-grid, .application-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .photo-grid, .rule-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .palette {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  [data-copy] {
+    padding: 0 !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    color: inherit !important;
+  }
+
+  .logo-stage {
+    height: 34mm !important;
+    min-height: 0 !important;
+  }
+
+  .logo-stage img {
+    max-height: 32mm;
+    object-fit: contain;
+  }
+
+  .banner-figure img {
+    width: 100%;
+    max-height: 43mm;
+    object-fit: contain;
+  }
+
+  .photo-grid > * {
+    grid-area: auto !important;
+  }
+
+  .photo-grid img {
+    width: 100%;
+    height: 35mm !important;
+    object-fit: cover;
+  }
+
+  .photo-grid figure:first-child img {
+    flex: none;
+  }
+
+  .type-aa {
+    font-size: 40pt !important;
+  }
+
+  .glyphs p {
+    font-size: 11pt !important;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .display-sample {
+    font-size: 21pt !important;
+  }
+
+  .heading-sample {
+    font-size: 16pt !important;
+  }
+
+  .application-poster {
+    min-height: 54mm !important;
+    gap: 4mm;
+  }
+
+  .guide-footer {
+    padding: 6mm 0 0 !important;
+    break-inside: avoid;
+  }
+
+  :is(.cover-art, .logo-stage, .banner-figure, .palette, .type-specimen,
+      .application-grid, .usage-box) {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  :is(a, button) {
+    text-decoration: none;
+  }
+}
